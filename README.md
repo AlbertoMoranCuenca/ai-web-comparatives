@@ -27,3 +27,11 @@ Se conservan las versiones estáticas, con los recursos y las rutas adaptados pa
 3. Ejecuta `node build.mjs` para regenerar el índice y las páginas de proyecto. Incluye los HTML generados en el commit.
 
 El primer proyecto se abre en `index.html`. Los demás tienen su propia página en la raíz y aparecen en la navegación. Edita el diseño en `index.template.html` y `assets/`.
+
+## Actualizar Software Factory · Opus
+
+Ejecuta `node scripts/import-factory.mjs /ruta/a/apps/web/dist` sobre la build de Bancada. El importador incluye los recursos y calcula los hashes que autorizan el CSS y los scripts integrados. Comprueba ambas páginas con `node tests/software-factory.test.mjs`.
+
+## Publicar
+
+Desde el repositorio local, con la cuenta propietaria conectada a GitHub CLI, ejecuta `bash scripts/publish.sh`. El script publica la rama `main` en GitHub Pages y compara el índice y la página de Software Factory descargados con sus copias locales.
