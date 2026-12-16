@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bancada · AI Web Comparatives</title>
+<link rel="stylesheet" href="assets/index.css">
+<script defer src="assets/index.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M0 29 13 3h7L7 29zm11 0L24 3h7L18 29zm12 0 6-12 6 12z"/></svg>AI Web Comparatives</div>
+  <nav aria-label="Proyectos"><a href="index.html" aria-current="page">Bancada</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><p class="label">Comparativa web &nbsp; / &nbsp; 12 versiones</p>
+    <h1>Bancada<span>.</span></h1><p class="summary">Una landing para un programa de gestión de talleres mecánicos. Compara cómo explica cada versión el producto, cómo anima una reparación y qué ve el cliente al aprobar el presupuesto.</p></div>
+    <aside><div class="label">La petición inicial</div>
+    <blockquote>«quiero una web para una aplicacion de talleres»</blockquote>
+    <p>Los flujos de <strong>Software Factory</strong> convirtieron esta frase en el prompt que recibieron todas las versiones.</p>
+    <button id="open" aria-haspopup="dialog">Ver el prompt completo <span aria-hidden="true">↗</span></button></aside>
+  </section>
+  <section class="results" aria-labelledby="results-title">
+    <div class="list">
+      <div class="line"><h2 id="results-title">Resultados</h2><span class="label">Tiempo de generación</span></div>
+      <ol><li><a href="projects/bancada/gpt-6.3-astra/index.html" target="_blank" rel="noopener" data-name="GPT 6.3 Astra"><span class="num">01</span><strong>GPT 6.3 Astra</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6.2-astra/index.html" target="_blank" rel="noopener" data-name="GPT 6.2 Astra"><span class="num">02</span><strong>GPT 6.2 Astra</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6.2-sol/index.html" target="_blank" rel="noopener" data-name="GPT 6.2 Sol"><span class="num">03</span><strong>GPT 6.2 Sol</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6.1-terra/index.html" target="_blank" rel="noopener" data-name="GPT 6.1 Terra"><span class="num">04</span><strong>GPT 6.1 Terra</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6.1-sol/index.html" target="_blank" rel="noopener" data-name="GPT 6.1 Sol"><span class="num">05</span><strong>GPT 6.1 Sol</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6-astra/index.html" target="_blank" rel="noopener" data-name="GPT 6 Astra"><span class="num">06</span><strong>GPT 6 Astra</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6-sol/index.html" target="_blank" rel="noopener" data-name="GPT 6 Sol"><span class="num">07</span><strong>GPT 6 Sol</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/gpt-6-luna/index.html" target="_blank" rel="noopener" data-name="GPT 6 Luna"><span class="num">08</span><strong>GPT 6 Luna</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/claude-fable/index.html" target="_blank" rel="noopener" data-name="Claude Fable"><span class="num">09</span><strong>Claude Fable</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/claude-opus/index.html" target="_blank" rel="noopener" data-name="Claude Opus"><span class="num">10</span><strong>Claude Opus</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/claude-sonnet/index.html" target="_blank" rel="noopener" data-name="Claude Sonnet"><span class="num">11</span><strong>Claude Sonnet</strong><span class="time">1–5 min</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="projects/bancada/software-factory-opus/index.html" target="_blank" rel="noopener" data-name="Software Factory · Opus"><span class="num">12</span><strong>Software Factory · Opus</strong><span class="time">1 h 50 min</span><span class="arrow" aria-hidden="true">↗</span></a></li></ol>
+      <p class="note">1–5 min es una estimación por versión. Software Factory · Opus tardó 1 h 50 min con el flujo completo. Los tiempos incluyen procesos distintos.</p>
+    </div>
+    <section class="viewer" aria-label="Vista previa interactiva">
+      <div class="tools"><strong id="active" aria-live="polite"></strong>
+        <div class="tabs"><button id="desktop" aria-pressed="true">Escritorio</button><button id="mobile" aria-pressed="false">Móvil</button></div>
+      </div>
+      <div class="viewport"><iframe title="Vista previa" sandbox="allow-scripts allow-popups"></iframe></div>
+      <div class="tools bottom"><div><button id="prev" aria-label="Versión anterior">←</button><button id="next" aria-label="Versión siguiente">→</button></div>
+        <a id="visit" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a></div>
+    </section>
+  </section>
+</main>
+<footer class="wrap">AI Web Comparatives <a href="projects/bancada/prompt.txt">Prompt en texto plano ↓</a></footer>
+<dialog aria-labelledby="prompt-title"><div class="dialoghead"><h2 id="prompt-title">Prompt de Bancada</h2><button id="close" aria-label="Cerrar">×</button></div>
+<pre tabindex="0">Quiero que hagas una landing page completa, de principio a fin, y que me des una dirección local donde pueda verla funcionando.
+
+EL NEGOCIO
+«Bancada» es un programa de gestión en la nube para talleres mecánicos independientes de 1 a 8 personas. El taller lleva en él cada coche desde que entra hasta que se cobra: citas, órdenes de reparación, presupuestos que el cliente aprueba desde su móvil, aviso de recogida, facturas e historial por matrícula.
+
+- Prueba gratuita de 30 días, sin tarjeta y sin permanencia.
+- Después, un único plan: 39 € al mes por taller, IVA aparte, con usuarios ilimitados, todas las funciones y soporte por teléfono y WhatsApp.
+- Si el taller viene de otro programa o de Excel, el equipo de Bancada le carga sus clientes y vehículos sin coste.
+  Lo hace ALLE, una empresa de electrónica del automóvil (https://alle.es), y se presenta como «Bancada, de ALLE».
+
+MARCA
+Usa el logotipo y los colores de https://alle.es. El resto de la identidad (tipografías, formas, estilo) lo decides tú.
+
+QUIÉN VISITA LA WEB
+El dueño de un taller, mecánico de oficio y sin informático. Llega desde una búsqueda como «programa para taller mecánico» o porque otro taller se lo recomendó. La mira en el móvil entre coche y coche, con luz fuerte, y vuelve por la noche en el ordenador del mostrador. Compara durante días con otros programas y con seguir en papel o Excel.
+
+QUÉ VIENE A DECIDIR Y LA ACCIÓN
+Decide si merece la pena probar Bancada en su taller. La única acción es «Empieza la prueba gratis»: un enlace a la página de alta del programa, que pide un correo y el nombre del taller, sin tarjeta. La web no tiene formulario propio. La dirección de esa página de alta todavía no se conoce.
+
+SUS DUDAS, CON SUS PALABRAS
+
+1. «No tengo tiempo de aprender: no puedo parar el taller una semana para aprender un programa.»
+2. «¿Mis clientes lo usarán? Son gente mayor, ¿de verdad van a aprobar un presupuesto desde el móvil?»
+
+QUÉ RESPONDE A CADA DUDA
+
+1. Ver crear una orden de reparación en menos de un minuto, y que la prueba arranca el mismo día, sin instalar nada.
+2. Ver lo que recibe el cliente: un mensaje con un enlace y un botón «Aprobar», sin instalar ninguna aplicación ni registrarse.
+   No hay material real del cliente: ni capturas del programa ni testimonios. El programa se enseña con pantallas hechas para la web, y no se publica ningún testimonio.
+
+PREGUNTAS QUE HACE EL VISITANTE
+
+- ¿Mi cliente tiene que descargarse una aplicación para aprobar el presupuesto?
+- ¿Puedo pasar mis clientes y vehículos desde mi programa actual o desde Excel?
+- ¿Tengo que instalar algo o funciona en el ordenador y el móvil que ya tengo?
+
+TONO
+En español, de tú, como un compañero de oficio que sabe de talleres: frases cortas y palabras del taller (orden de reparación, presupuesto, matrícula, recepción), sin jerga de software. Dice lo que el programa hace y lo que cuesta, sin superlativos.
+
+LO QUE ME GUSTA
+
+- Para la primera pantalla: una animación que enseñe el programa funcionando. Se abre una orden de reparación mientras un reloj se para antes del minuto, y después el cliente aprueba el presupuesto en su móvil.
+- Me gustan mucho las animaciones tipo película para presentar aplicaciones.
+- En escritorio quiero que la página aproveche el ancho de la ventana.
+- Tema claro.
+
+OTRAS RESPUESTAS
+
+- Es una web nueva, aparte de alle.es, que sigue como está; enlaza a alle.es desde el pie como la empresa que hace Bancada.
+- Cambiará poco (precio, funciones, pantallas), unas pocas veces al año, y lo cambiará un desarrollador.
+- Presupuesto para imágenes o vídeo de pago: 0. Solo medios gratuitos.
+- Empresa establecida en España, clientes en España. La web no vende ni cobra: la suscripción se contrata dentro del programa, solo a empresas y autónomos. No recoge datos personales, no usa cookies ni analítica ni contenido de terceros, no se dirige a menores y el sector no está regulado.
+- Se permite que los rastreadores de IA lean la web.
+- No conozco todavía la razón social, el teléfono, el WhatsApp ni el horario de soporte.
+  usa astro con pnpm para hacerla
+</pre>
+<div class="actions"><span role="status"></span><button id="copy">Copiar prompt</button></div></dialog>
+</body></html>

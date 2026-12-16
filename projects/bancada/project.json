@@ -1,0 +1,19 @@
+{
+  "title": "Bancada",
+  "description": "Una landing para un programa de gestión de talleres mecánicos. Compara cómo explica cada versión el producto, cómo anima una reparación y qué ve el cliente al aprobar el presupuesto.",
+  "seed": "quiero una web para una aplicacion de talleres",
+  "versions": [
+    ["gpt-6.3-astra", "GPT 6.3 Astra"],
+    ["gpt-6.2-astra", "GPT 6.2 Astra"],
+    ["gpt-6.2-sol", "GPT 6.2 Sol"],
+    ["gpt-6.1-terra", "GPT 6.1 Terra"],
+    ["gpt-6.1-sol", "GPT 6.1 Sol"],
+    ["gpt-6-astra", "GPT 6 Astra"],
+    ["gpt-6-sol", "GPT 6 Sol"],
+    ["gpt-6-luna", "GPT 6 Luna"],
+    ["claude-fable", "Claude Fable"],
+    ["claude-opus", "Claude Opus"],
+    ["claude-sonnet", "Claude Sonnet"],
+    ["software-factory-opus", "Software Factory · Opus", "1 h 50 min"]
+  ]
+}
