@@ -3,8 +3,20 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-for (const file of ['index.html', 'legal.html']) {
-  const page = readFileSync(new URL('../projects/bancada/software-factory-opus/' + file, import.meta.url), 'utf8');
+const versions = {
+  'software-factory-opus': ['index.html', 'legal.html'],
+  'software-factory-v2-astra': ['index.html', 'legal.html', 'alta.html', '404.html'],
+};
+
+for (const file of Object.entries(versions).flatMap(([version, files]) => files.map(name => version + '/' + name))) {
+  const page = readFileSync(new URL('../projects/bancada/' + file, import.meta.url), 'utf8');
+  test(file + ' works without an Astro server', () => {
+    assert.doesNotMatch(page, /localhost:\d+|\/_astro\/|(?:href|src)="\//);
+    for (const [, href] of page.matchAll(/<a\s[^>]*?href="([^"#]+)[^"]*"/g)) {
+      if (href.startsWith('https://')) continue;
+      assert.ok(versions[file.split('/')[0]].includes(href), 'Unexpected link ' + href);
+    }
+  });
   const policy = page.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/i)?.[1];
   for (const tag of ['style','script']) {
     test(file + ' authorizes embedded ' + tag + ' blocks', () => {

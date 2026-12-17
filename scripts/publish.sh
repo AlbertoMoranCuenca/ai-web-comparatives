@@ -30,10 +30,14 @@ url=$(gh api "$endpoint" --jq .html_url)
 echo "GitHub Pages configurado en $url"
 temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT
-page=projects/bancada/software-factory-opus/index.html
+matches_publication() {
+  local file
+  for file in index.html assets/index.css projects/bancada/software-factory-{opus,v2-astra}/index.html; do
+    curl -fsL --max-time 10 "${url%/}/$file" -o "$temp/download" && cmp -s "$temp/download" "$file" || return 1
+  done
+}
 for attempt in {1..60}; do
-  if curl -fsL --max-time 10 "$url" -o "$temp/index" && cmp -s "$temp/index" index.html &&
-     curl -fsL --max-time 10 "${url%/}/$page" -o "$temp/opus" && cmp -s "$temp/opus" "$page"; then
+  if matches_publication; then
     echo "Publicación verificada en $url"
     exit 0
   fi

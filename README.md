@@ -8,13 +8,14 @@
 
 > quiero una web para una aplicacion de talleres
 
-Los flujos de Software Factory convirtieron esta petición inicial en el [prompt común](projects/bancada/prompt.txt). Las 12 propuestas parten de ese encargo. El índice permite leerlo, copiarlo y comparar las páginas en escritorio y móvil.
+Los flujos de Software Factory convirtieron esta petición inicial en el [prompt común](projects/bancada/prompt.txt). Las 13 propuestas parten de ese encargo. El índice permite leerlo, copiarlo y comparar las páginas en escritorio y móvil.
 
 | Propuestas | Tiempo por versión |
 | --- | --- |
 | GPT 6.3 Astra, 6.2 Astra, 6.2 Sol, 6.1 Terra, 6.1 Sol, 6 Astra, 6 Sol y 6 Luna | 1–5 min, estimación |
 | Claude Fable, Opus y Sonnet | 1–5 min, estimación |
 | Software Factory · Opus | 1 h 50 min, flujo completo |
+| Software Factory v2 · GPT 6.3 Astra | 46 min, desde la preparación hasta la build verificada |
 
 Fíjate en cómo se entiende la oferta, qué muestra la animación antes del primer desplazamiento y qué dudas resuelve la página. El tiempo del flujo completo incluye trabajo adicional. No se midió la velocidad de los modelos en condiciones controladas.
 
@@ -28,10 +29,10 @@ Se conservan las versiones estáticas, con los recursos y las rutas adaptados pa
 
 El primer proyecto se abre en `index.html`. Los demás tienen su propia página en la raíz y aparecen en la navegación. Edita el diseño en `index.template.html` y `assets/`.
 
-## Actualizar Software Factory · Opus
+## Actualizar las versiones de Software Factory
 
-Ejecuta `node scripts/import-factory.mjs /ruta/a/apps/web/dist` sobre la build de Bancada. El importador incluye los recursos y calcula los hashes que autorizan el CSS y los scripts integrados. Comprueba ambas páginas con `node tests/software-factory.test.mjs`.
+Ejecuta `node scripts/import-factory.mjs /ruta/a/apps/web/dist` sobre la build de Bancada. El importador incluye los recursos y calcula los hashes que autorizan el CSS y los scripts integrados. Para la nueva versión usa `node scripts/import-factory.mjs /ruta/a/dist software-factory-v2-astra` con la build independiente de Astro. Comprueba las seis páginas con `node tests/software-factory.test.mjs`.
 
 ## Publicar
 
-Desde el repositorio local, con la cuenta propietaria conectada a GitHub CLI, ejecuta `bash scripts/publish.sh`. El script publica la rama `main` en GitHub Pages y compara el índice y la página de Software Factory descargados con sus copias locales.
+Desde el repositorio local, con la cuenta propietaria conectada a GitHub CLI, ejecuta `bash scripts/publish.sh`. El script publica la rama `main` en GitHub Pages y compara el índice, su CSS y las dos portadas de Software Factory descargadas con sus copias locales.

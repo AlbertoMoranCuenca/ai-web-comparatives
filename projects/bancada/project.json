@@ -14,6 +14,7 @@
     ["claude-fable", "Claude Fable"],
     ["claude-opus", "Claude Opus"],
     ["claude-sonnet", "Claude Sonnet"],
-    ["software-factory-opus", "Software Factory · Opus", "1 h 50 min"]
+    ["software-factory-opus", "Software Factory · Opus", "1 h 50 min"],
+    ["software-factory-v2-astra", "Software Factory v2 · GPT 6.3 Astra", "46 min"]
   ]
 }

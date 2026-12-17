@@ -1,10 +1,18 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { extname, resolve } from 'node:path';
 
 if (!process.argv[2]) throw new Error('Indica la carpeta dist de Bancada');
 const root = resolve(process.argv[2]);
-const output = new URL('../projects/bancada/software-factory-opus/', import.meta.url);
+const version = process.argv[3] || 'software-factory-opus';
+const pages = [['/index.html','index.html'], ['/legal-notice/index.html','legal.html']];
+if (version === 'software-factory-v2-astra') {
+  pages.push(['/alta/index.html','alta.html'], ['/404.html','404.html']);
+} else if (version !== 'software-factory-opus') {
+  throw new Error('Versión de Software Factory desconocida');
+}
+const output = new URL('../projects/bancada/' + version + '/', import.meta.url);
+mkdirSync(output, {recursive:true});
 const read = file => readFileSync(root + file, 'utf8');
 const sprite = readdirSync(root + '/_astro').find(file => /^icons\..+\.svg$/.test(file));
 const icons = read('/_astro/' + sprite).replace('<svg ', '<svg width="0" height="0" aria-hidden="true" ');
@@ -27,9 +35,10 @@ function authorize(html) {
       (_, tag) => tag + "-src 'self' " + [...hashes[tag]].join(' ')) + '"');
 }
 
-for (const [source, target] of [['/index.html','index.html'], ['/legal-notice/index.html','legal.html']]) {
+for (const [source, target] of pages) {
   const html = read(source)
-    .replace(/<link[^>]*(?:rel="canonical"|rel="preload")[^>]*>|<meta[^>]*localhost:4322[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    .replace(/<link[^>]*(?:rel="canonical"|rel="preload")[^>]*>|<meta[^>]*localhost:\d+[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    .replace(/<meta (?:property="og:(?:url|image[^"]*)"|name="twitter:[^"]*")[^>]*>/g, '')
     .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g, (_, file) => '<script type="module">' + read(file) + '</script>')
     .replace(/<link[^>]*href="(\/_astro\/[^"]+\.css)"[^>]*>/g, (_, file) => '<style>' + read(file) + '</style>')
     .replace(/url\((\/_astro\/[^)]+)\)/g, (_, file) => 'url(' + embed(file) + ')')
@@ -37,7 +46,8 @@ for (const [source, target] of [['/index.html','index.html'], ['/legal-notice/in
     .replace(/<body[^>]*>/, body => body + icons)
     .replace(/(src|href)="(\/_astro\/[^"]+)"/g, (_, attr, file) => attr + '="' + embed(file) + '"')
     .replaceAll('href="/legal-notice/"','href="legal.html"')
-    .replaceAll('href="/#', target === 'legal.html' ? 'href="index.html#' : 'href="#')
+    .replaceAll('href="/#', target !== 'index.html' ? 'href="index.html#' : 'href="#')
+    .replaceAll('href="/alta/"','href="alta.html"')
     .replaceAll('href="/"','href="index.html"');
   if (html.includes('/_astro/')) throw new Error('Quedan rutas de Astro sin convertir');
   writeFileSync(new URL(target, output), authorize(html));
