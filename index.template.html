@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}} · AI Web Comparatives</title>
+<link rel="icon" href="assets/albgott.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/index.css">
 <script defer src="assets/index.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M0 29 13 3h7L7 29zm11 0L24 3h7L18 29zm12 0 6-12 6 12z"/></svg>AI Web Comparatives</div>
-  <nav aria-label="Proyectos">{{menu}}</nav>
+  <div class="brand"><img src="assets/albgott.svg" width="31" height="42" alt="Albgott">AI Web Comparatives</div>
+  <a class="author" aria-label="Alberto Morán, albertomoran.dev" href="https://albertomoran.dev/"><img src="assets/alberto.svg" width="32" height="32" alt=""><span>albertomoran.dev</span><span aria-hidden="true">↗</span></a>
 </div></header>
 <main class="wrap">
+{{menu}}
   <section class="intro">
     <div><p class="label">Comparativa web &nbsp; / &nbsp; {{count}} versiones</p>
     <h1>{{title}}<span>.</span></h1><p class="summary">{{description}}</p></div>
@@ -25,7 +27,7 @@
     <div class="list">
       <div class="line"><h2 id="results-title">Resultados</h2><span class="label">Tiempo de generación</span></div>
       <ol>{{links}}</ol>
-      <p class="note">1–5 min es una estimación por versión. Software Factory · Opus tardó 1 h 50 min con el flujo completo. Los tiempos incluyen procesos distintos.</p>
+      <p class="note">1–5 min es una estimación por versión. Los tiempos de Software Factory incluyen el flujo completo. Los procesos son distintos.</p>
     </div>
     <section class="viewer" aria-label="Vista previa interactiva">
       <div class="tools"><strong id="active" aria-live="polite"></strong>
