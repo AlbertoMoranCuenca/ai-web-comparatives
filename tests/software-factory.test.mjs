@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 const versions = {
   'software-factory-opus': ['index.html', 'legal.html'],
   'software-factory-v2-astra': ['index.html', 'legal.html', 'alta.html', '404.html'],
+  'software-factory-v2-haiku': ['index.html', 'product.html', 'pricing.html', 'about.html', 'legal.html', '404.html'],
 };
 
 for (const file of Object.entries(versions).flatMap(([version, files]) => files.map(name => version + '/' + name))) {

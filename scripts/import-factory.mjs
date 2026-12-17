@@ -8,6 +8,8 @@ const version = process.argv[3] || 'software-factory-opus';
 const pages = [['/index.html','index.html'], ['/legal-notice/index.html','legal.html']];
 if (version === 'software-factory-v2-astra') {
   pages.push(['/alta/index.html','alta.html'], ['/404.html','404.html']);
+} else if (version === 'software-factory-v2-haiku') {
+  pages.push(['/product/index.html','product.html'], ['/pricing/index.html','pricing.html'], ['/about/index.html','about.html'], ['/404.html','404.html']);
 } else if (version !== 'software-factory-opus') {
   throw new Error('Versión de Software Factory desconocida');
 }
@@ -48,7 +50,8 @@ for (const [source, target] of pages) {
     .replaceAll('href="/legal-notice/"','href="legal.html"')
     .replaceAll('href="/#', target !== 'index.html' ? 'href="index.html#' : 'href="#')
     .replaceAll('href="/alta/"','href="alta.html"')
-    .replaceAll('href="/"','href="index.html"');
+    .replaceAll('href="/"','href="index.html"')
+    .replace(/href="\/(product|pricing|about)\/"/g, (_, slug) => 'href="' + slug + '.html"');
   if (html.includes('/_astro/')) throw new Error('Quedan rutas de Astro sin convertir');
   writeFileSync(new URL(target, output), authorize(html));
 }

@@ -8,7 +8,7 @@
 
 > quiero una web para una aplicacion de talleres
 
-Los flujos de Software Factory convirtieron esta petición inicial en el [prompt común](projects/bancada/prompt.txt). Las 13 propuestas parten de ese encargo. El índice permite leerlo, copiarlo y comparar las páginas en escritorio y móvil.
+Los flujos de Software Factory convirtieron esta petición inicial en el [prompt común](projects/bancada/prompt.txt). Las 14 propuestas parten de ese encargo. El índice permite leerlo, copiarlo y comparar las páginas en escritorio y móvil.
 
 | Propuestas | Tiempo por versión |
 | --- | --- |
@@ -16,6 +16,7 @@ Los flujos de Software Factory convirtieron esta petición inicial en el [prompt
 | Claude Fable, Opus y Sonnet | 1–5 min, estimación |
 | Software Factory · Opus | 1 h 50 min, flujo completo |
 | Software Factory v2 · GPT 6.3 Astra | 46 min, desde la preparación hasta la build verificada |
+| Software Factory v2 · Haiku 5.5 | 1 h 00 min, desde la preparación hasta la build verificada |
 
 Fíjate en cómo se entiende la oferta, qué muestra la animación antes del primer desplazamiento y qué dudas resuelve la página. El tiempo del flujo completo incluye trabajo adicional. No se midió la velocidad de los modelos en condiciones controladas.
 
